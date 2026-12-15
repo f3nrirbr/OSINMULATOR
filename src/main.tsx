@@ -8,6 +8,7 @@ import { AnalistaCase02 } from './kali/case02/AnalistaCase02'
 import { AnalistaCase03 } from './kali/case03/AnalistaCase03'
 import { Atc } from './atc/Atc'
 import { ModeUnavailable } from './ui/ModeUnavailable'
+import { CaseBriefing } from './ui/CaseBriefing'
 import { IconSearch, IconTerminal, IconTarget, IconShield, IconGithub, IconChevronLeft } from './ui/icons'
 import { caseList, type Case } from './cases'
 import { activeCase } from './cases/active'
@@ -90,10 +91,21 @@ function Landing() {
 function Router() {
   const q = window.location.search
   if (q.includes('investigador')) {
-    if (activeCase.kind !== 'documental') return <Investigador />
-    return activeCase.id === 'case_03' ? <InvestigadorCase03 /> : <InvestigadorCase02 />
+    const view =
+      activeCase.kind !== 'documental' ? <Investigador />
+      : activeCase.id === 'case_03' ? <InvestigadorCase03 />
+      : <InvestigadorCase02 />
+    return <CaseBriefing mode="investigador">{view}</CaseBriefing>
   }
-  if (q.includes('atc')) return activeCase.attackerDisabled ? <ModeUnavailable /> : <Atc />
+  if (q.includes('atc')) {
+    if (activeCase.attackerDisabled) return <ModeUnavailable />
+    return (
+      <CaseBriefing mode="atacante">
+        <Atc />
+      </CaseBriefing>
+    )
+  }
+  // Analista (kali) entra direto, sem pop-up de briefing.
   if (q.includes('kali')) {
     if (activeCase.kind !== 'documental') return <Kali />
     return activeCase.id === 'case_03' ? <AnalistaCase03 /> : <AnalistaCase02 />

@@ -1,0 +1,60 @@
+/* ===== Pop-up de briefing do caso (Investigador / Atacante) ===== */
+.case-briefing-overlay {
+  position: fixed; inset: 0; z-index: 2000;
+  display: grid; place-items: center; padding: 20px 16px;
+  background: rgba(4, 7, 12, .72);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  animation: case-briefing-fade .18s ease-out;
+}
+.case-briefing-card {
+  --briefing-accent: var(--blue);
+  width: 100%; max-width: 440px; max-height: calc(100dvh - 40px); overflow-y: auto;
+  background: var(--panel); border: 1px solid var(--border-2);
+  border-radius: var(--r-xl); padding: 28px 26px; box-shadow: var(--shadow-2);
+  display: flex; flex-direction: column;
+  animation: case-briefing-pop .22s ease-out;
+}
+.case-briefing-card.attacker { --briefing-accent: var(--danger); }
+.case-briefing-tag {
+  font-family: var(--mono); font-size: 11px; letter-spacing: 2px;
+  color: var(--briefing-accent);
+}
+.case-briefing-card h1 { font-size: 25px; line-height: 1.2; margin: 9px 0 3px; }
+.case-briefing-city { color: var(--text-3); font-size: 13px; margin-bottom: 15px; }
+.case-briefing-summary { color: var(--text-2); font-size: 14.5px; line-height: 1.58; margin-bottom: 17px; }
+.case-briefing-first {
+  background: color-mix(in srgb, var(--briefing-accent) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--briefing-accent) 35%, transparent);
+  border-left: 3px solid var(--briefing-accent);
+  border-radius: 12px; padding: 12px 14px; margin-bottom: 21px;
+}
+.case-briefing-first span {
+  display: block; font-size: 11px; font-weight: 700; letter-spacing: 1.5px;
+  text-transform: uppercase; color: var(--briefing-accent); margin-bottom: 5px;
+}
+.case-briefing-first p { font-size: 14px; line-height: 1.52; color: var(--text); }
+.case-briefing-start {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; padding: 13px 20px; border: none; border-radius: 999px;
+  background: var(--briefing-accent); color: #fff;
+  font-size: 15px; font-weight: 700;
+  transition: filter .15s, transform .15s;
+}
+.case-briefing-start:hover { filter: brightness(1.1); transform: translateY(-1px); }
+.case-briefing-start:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+.case-briefing-back {
+  display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+  margin-top: 14px; color: var(--text-2); font-size: 13px;
+}
+.case-briefing-back:hover { color: var(--cyan); }
+
+@keyframes case-briefing-fade { from { opacity: 0; } }
+@keyframes case-briefing-pop {
+  from { opacity: 0; transform: translateY(10px) scale(.98); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .case-briefing-overlay, .case-briefing-card { animation: none; }
+  .case-briefing-start { transition: none; }
+  .case-briefing-start:hover { transform: none; }
+}
