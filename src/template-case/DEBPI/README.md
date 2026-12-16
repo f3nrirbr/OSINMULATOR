@@ -34,3 +34,9 @@ Templates fictícios do DEBPI — Departamento Especial de Busca e Proteção In
 - Protocolo único por caso, repetido em todos os documentos.
 - Fato, relato, hipótese e inferência nunca se misturam sem rótulo.
 - Nenhum documento atribui culpa à família da criança desaparecida.
+
+## Template × autos do case
+
+Template é template: nesta pasta só entram modelos genéricos, com campos `{{campo}}`, sem nenhum dado de case concreto — nada de nome, data, cidade ou protocolo de um caso específico.
+
+Documento preenchido é auto do case: vai para a pasta do case, em `src/cases/case_04/` para "O Mosaico" (subpastas `md/` e `pdf/`, no padrão dos cases 02 e 03), nunca de volta para `src/template-case/`.
