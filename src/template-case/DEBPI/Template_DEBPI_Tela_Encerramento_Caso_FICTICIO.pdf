@@ -1,0 +1,50 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 1184 >>
+stream
+BT /F1 10 Tf 50 790 Td (DEBPI \227 Departamento Especial de Busca e Prote\347\343o Infantil) Tj ET
+BT /F1 10 Tf 50 776 Td (Pol\355cia Federal) Tj ET
+BT /F1 10 Tf 50 762 Td (Toda inf\342ncia merece prote\347\343o) Tj ET
+BT /F1 10 Tf 50 740 Td (Documento fict\355cio, criado para o simulador educacional OSINMULATOR. Nomes, n\372meros e) Tj ET
+BT /F1 10 Tf 50 726 Td (institui\347\365es de caso s\343o inventados.) Tj ET
+BT /F2 15 Tf 50 704 Td (Encerramento de caso) Tj ET
+BT /F1 10 Tf 50 670 Td (Protocolo: {{protocolo}}) Tj ET
+BT /F1 10 Tf 50 656 Td (Data de encerramento da etapa: {{data}}) Tj ET
+BT /F1 10 Tf 50 634 Td ({{resultado_em_linguagem_institucional_curta}}) Tj ET
+BT /F1 10 Tf 50 612 Td (Crian\347as localizadas: {{quantidade_ou_nomes_liberados}}) Tj ET
+BT /F1 10 Tf 50 598 Td (Pessoas localizadas: {{quantidade_ou_nomes_liberados}}) Tj ET
+BT /F1 10 Tf 50 584 Td (Situa\347\343o da investiga\347\343o: {{situacao}}) Tj ET
+BT /F1 10 Tf 50 562 Td (Final {{numero}}/{{total}}) Tj ET
+BT /F1 10 Tf 50 548 Td (M\351rito do analista: {{percentual}}%) Tj ET
+BT /F1 10 Tf 50 526 Td (Tela fria e sucinta: registra o desfecho sem explicar ao jogador tudo o que ele n\343o viu.) Tj ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000212 00000 n 
+0000000314 00000 n 
+0000000450 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R /Info << /Title (Template_DEBPI_Tela_Encerramento_Caso_FICTICIO) >> >>
+startxref
+1686
+%%EOF

@@ -1,0 +1,59 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 1960 >>
+stream
+BT /F1 10 Tf 50 790 Td (DEBPI \227 Departamento Especial de Busca e Prote\347\343o Infantil) Tj ET
+BT /F1 10 Tf 50 776 Td (Pol\355cia Federal) Tj ET
+BT /F1 10 Tf 50 762 Td (Toda inf\342ncia merece prote\347\343o) Tj ET
+BT /F1 10 Tf 50 740 Td (Documento fict\355cio, criado para o simulador educacional OSINMULATOR. Nomes, n\372meros e) Tj ET
+BT /F1 10 Tf 50 726 Td (institui\347\365es de caso s\343o inventados.) Tj ET
+BT /F2 15 Tf 50 704 Td (Comunicado interno \227 Coordena\347\343o de Investiga\347\365es) Tj ET
+BT /F1 10 Tf 50 670 Td (Protocolo: {{protocolo}}) Tj ET
+BT /F1 10 Tf 50 656 Td (Emiss\343o: {{data_emissao}}, \340s {{hora_emissao}}) Tj ET
+BT /F1 10 Tf 50 642 Td (Origem: {{origem}}) Tj ET
+BT /F1 10 Tf 50 628 Td (Respons\341vel: {{responsavel_cargo}}) Tj ET
+BT /F1 10 Tf 50 614 Td (Classifica\347\343o: {{classificacao}}) Tj ET
+BT /F1 10 Tf 50 592 Td (Analista,) Tj ET
+BT /F1 10 Tf 50 570 Td (Voc\352 foi designado para prestar apoio especializado no caso {{caso}}, ocorrido em) Tj ET
+BT /F1 10 Tf 50 556 Td ({{cidade_uf}}, em {{data_ocorrencia}}.) Tj ET
+BT /F1 10 Tf 50 534 Td (Sua fun\347\343o \351 organizar as informa\347\365es dispon\355veis, comparar vers\365es, separar fatos, relatos) Tj ET
+BT /F1 10 Tf 50 520 Td (e hip\363teses e indicar as dilig\352ncias necess\341rias. O trabalho de campo permanece sob) Tj ET
+BT /F1 10 Tf 50 506 Td (responsabilidade das equipes locais e dos agentes designados.) Tj ET
+BT /F1 10 Tf 50 484 Td (Nesta etapa, o objetivo \351 {{objetivo_da_etapa}}. Novos materiais ser\343o liberados conforme a) Tj ET
+BT /F1 10 Tf 50 470 Td (investiga\347\343o avan\347ar.) Tj ET
+BT /F1 10 Tf 50 448 Td (Documentos anexos:) Tj ET
+BT /F1 10 Tf 50 426 Td ({{lista_documentos_anexos}}) Tj ET
+BT /F1 10 Tf 50 404 Td (Todas as informa\347\365es deste caso devem ser tratadas com sigilo.) Tj ET
+BT /F1 10 Tf 50 382 Td ({{assinatura_cargo}}) Tj ET
+BT /F1 10 Tf 50 368 Td (Coordenador de Investiga\347\365es \227 DEBPI) Tj ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000212 00000 n 
+0000000314 00000 n 
+0000000450 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R /Info << /Title (Template_DEBPI_Comunicado_Coordenador_FICTICIO) >> >>
+startxref
+2462
+%%EOF

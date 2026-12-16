@@ -1,0 +1,54 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 1413 >>
+stream
+BT /F1 10 Tf 50 790 Td (DEBPI \227 Departamento Especial de Busca e Prote\347\343o Infantil) Tj ET
+BT /F1 10 Tf 50 776 Td (Pol\355cia Federal) Tj ET
+BT /F1 10 Tf 50 762 Td (Toda inf\342ncia merece prote\347\343o) Tj ET
+BT /F1 10 Tf 50 740 Td (Documento fict\355cio, criado para o simulador educacional OSINMULATOR. Nomes, n\372meros e) Tj ET
+BT /F1 10 Tf 50 726 Td (institui\347\365es de caso s\343o inventados.) Tj ET
+BT /F2 15 Tf 50 704 Td (Registro de atividade extraclasse) Tj ET
+BT /F1 10 Tf 50 670 Td (Institui\347\343o: {{instituicao}}) Tj ET
+BT /F1 10 Tf 50 656 Td (Cidade/UF: {{cidade_uf}}) Tj ET
+BT /F1 10 Tf 50 642 Td (Data: {{data}}) Tj ET
+BT /F1 10 Tf 50 628 Td (Protocolo do caso: {{protocolo}}) Tj ET
+BT /F1 10 Tf 50 614 Td (Classifica\347\343o: {{classificacao}}) Tj ET
+BT /F1 10 Tf 50 592 Td (Atividade: {{atividade}}) Tj ET
+BT /F1 10 Tf 50 578 Td (Turma: {{turma}}) Tj ET
+BT /F1 10 Tf 50 564 Td (Hor\341rio previsto: {{horario_previsto}}) Tj ET
+BT /F1 10 Tf 50 550 Td (Respons\341vel pela turma: {{responsavel_cargo_ou_nome}}) Tj ET
+BT /F1 10 Tf 50 528 Td (Aluno\(a\) | Presen\347a | Hor\341rio de chegada | Observa\347\343o) Tj ET
+BT /F1 10 Tf 50 514 Td ({{nome}} | {{presente_ausente}} | {{hora_ou_traco}} | {{observacao}}) Tj ET
+BT /F1 10 Tf 50 492 Td (Comunica\347\365es feitas pela institui\347\343o: {{comunicacoes}}) Tj ET
+BT /F1 10 Tf 50 478 Td (Observa\347\365es: {{observacoes}}) Tj ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000212 00000 n 
+0000000314 00000 n 
+0000000450 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R /Info << /Title (Template_DEBPI_Registro_Atividade_Extraclasse_FICTICIO) >> >>
+startxref
+1915
+%%EOF
