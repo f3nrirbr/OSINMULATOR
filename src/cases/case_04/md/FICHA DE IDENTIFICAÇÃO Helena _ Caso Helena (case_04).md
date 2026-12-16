@@ -10,7 +10,7 @@ Polícia Federal
 **Atualização:** 25/11/2026
 **Classificação:** sigiloso
 
-[FOTO — retrato ilustrado fictício, asset a criar]
+![Helena, 8 anos](../assets/helena.jpg)
 
 **Nome:** Helena
 **Idade:** 8 anos
