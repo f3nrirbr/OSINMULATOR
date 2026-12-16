@@ -20,6 +20,8 @@ export interface Case {
   number: string        // '01'
   name: string          // nome do alvo
   city: string
+  /** Texto do card Investigador na seleção de modo — específico de cada caso. */
+  investigatorBlurb: string
 
   /** Natureza do caso. Ausente/'social' = motor do case_01 (redes sociais, celular).
    *  'documental' = surface própria (ex.: Portal AICOI do case_02). */

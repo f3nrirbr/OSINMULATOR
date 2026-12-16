@@ -6,7 +6,12 @@ export interface Line {
 }
 
 // Terminal que revela linhas uma a uma.
-export function Terminal({ lines, prompt = 'root@kali:~#' }: { lines: Line[]; prompt?: string }) {
+export function Terminal({ lines, prompt = 'root@kali:~#', onProgress }: {
+  lines: Line[]
+  prompt?: string
+  /** Chamado a cada linha revelada (para sincronizar painéis ao lado). */
+  onProgress?: (shown: number) => void
+}) {
   const [shown, setShown] = useState(0)
   const boxRef = useRef<HTMLDivElement>(null)
 
@@ -17,6 +22,8 @@ export function Terminal({ lines, prompt = 'root@kali:~#' }: { lines: Line[]; pr
   }, [shown, lines])
 
   useEffect(() => { setShown(0) }, [lines])
+
+  useEffect(() => { onProgress?.(shown) }, [shown]) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     boxRef.current?.scrollTo({ top: boxRef.current.scrollHeight })

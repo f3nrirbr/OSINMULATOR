@@ -1,19 +1,23 @@
-import { useState } from 'react'
 import type { AttackMission } from '../data/attackMissions'
 import { IconTarget, IconCheck, IconAlert } from '../ui/icons'
 
+// `picked` vive no pai (Atc): este painel desmonta ao abrir uma evidência e,
+// com estado local, a pergunta respondida voltava em branco ao fechar.
 export function AttackMissionPanel({
   mission,
   index,
   total,
+  picked,
+  onPick,
   onAnswer,
 }: {
   mission: AttackMission
   index: number
   total: number
+  picked: number | null
+  onPick: (i: number) => void
   onAnswer: (correct: boolean) => void
 }) {
-  const [picked, setPicked] = useState<number | null>(null)
   const revealed = picked !== null
   const correct = picked === mission.answer
 
@@ -31,7 +35,7 @@ export function AttackMissionPanel({
           if (revealed && i === mission.answer) cls += ' ok'
           if (revealed && i === picked && i !== mission.answer) cls += ' bad'
           return (
-            <button key={i} className={cls} onClick={() => !revealed && setPicked(i)} disabled={revealed}>
+            <button key={i} className={cls} onClick={() => !revealed && onPick(i)} disabled={revealed}>
               <kbd>{i + 1}</kbd> {o}
             </button>
           )

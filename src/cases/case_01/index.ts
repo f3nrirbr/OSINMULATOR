@@ -25,6 +25,7 @@ export const case01: Case = {
   number: '01',
   name: persona.name,
   city: persona.city,
+  investigatorBlurb: 'Para o público. Investigue o perfil público da Lia, descubra evidências e monte o dossiê.',
   imagesFolder: 'case_01',
   avatar: 'perfil-lia',
   photos: {

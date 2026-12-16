@@ -7,6 +7,7 @@ import {
 } from '../../cases/case_03/evidence'
 import { routes, type RouteVerdict } from '../../cases/case_03/map'
 import { computeEnding, type ReportResult } from '../../cases/case_03/endings'
+import { useBeforeUnload } from '../../ui/useBeforeUnload'
 import { BackButton } from '../../ui/BackButton'
 import '../../styles/case02.css'
 import '../../styles/case03.css'
@@ -53,6 +54,19 @@ export function InvestigadorCase03() {
   const [projecaoDecision, setProjecaoDecision] = useState<string | undefined>(undefined)
   const [result, setResult] = useState<ReportResult | null>(null)
   const [now] = useState(() => Date.now())
+
+  // Sem save no MVP: avisa antes de recarregar com progresso no desktop.
+  useBeforeUnload(
+    phase === 'desktop' &&
+      (visited.size > 0 ||
+        Object.keys(ev).length > 0 ||
+        Object.keys(cmp).length > 0 ||
+        Object.keys(routeMarks).length > 0 ||
+        windowRegistered ||
+        camerasSolved ||
+        !!acolhimentoDecision ||
+        !!projecaoDecision),
+  )
 
   // --- progressão por atos ---------------------------------------------------
   const evP4 = evidences.filter((e) => e.phase <= 4)

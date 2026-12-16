@@ -63,6 +63,7 @@ export const case03: Case = {
   number: '03',
   name: '26 Anos de Silêncio',
   city: 'Londres',
+  investigatorBlurb: 'Para o público. Caso frio documental: separe fato, relato e hipótese nos autos de Marie Salles.',
 
   kind: 'documental',
   attackerDisabled: true,

@@ -4,21 +4,30 @@ import { RouteMap } from '../../apps/RouteMap'
 
 // Painéis visuais dos ataques simulados. Tudo fictício / demonstrativo.
 
-export function DossierPanel() {
+export function DossierPanel({ revealed = missions.length }: { revealed?: number }) {
+  const total = missions.length
   return (
     <div className="kpanel">
-      <h3>Dossiê reconstruído</h3>
+      <h3>{revealed >= total ? 'Dossiê reconstruído' : 'Dossiê em reconstrução'}</h3>
       <table className="ktable">
         <tbody>
-          {missions.map((m) => (
+          {missions.map((m, i) => (
             <tr key={m.id}>
               <td>{m.clueLabel}</td>
-              <td>{m.clueValue}</td>
+              <td style={i < revealed ? undefined : { opacity: 0.45, fontWeight: 400 }}>
+                {i < revealed ? m.clueValue : '— aguardando recon —'}
+              </td>
             </tr>
           ))}
         </tbody>
       </table>
-      <p className="kcaption">Reunido só com publicações públicas.</p>
+      <p className="kcaption">
+        {revealed === 0
+          ? 'Clique em "Recon completo" para reconstruir o dossiê.'
+          : revealed < total
+            ? `Recon em andamento… ${revealed}/${total} pistas reconstruídas.`
+            : 'Reunido só com publicações públicas.'}
+      </p>
     </div>
   )
 }

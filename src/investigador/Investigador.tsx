@@ -8,6 +8,7 @@ import { IconSearch, IconLock, IconTrophy, IconClock, IconWifi, IconBattery, Ico
 import { ProgressBar } from '../ui/Progress'
 import { BackButton } from '../ui/BackButton'
 import { CaseFiles } from '../ui/CaseFiles'
+import { useBeforeUnload } from '../ui/useBeforeUnload'
 import { activeCase } from '../cases/active'
 import '../styles/phone.css'
 import '../styles/forensic.css'
@@ -32,6 +33,9 @@ export function Investigador() {
   const [showDocs, setShowDocs] = useState(false)
   const [docsInitial, setDocsInitial] = useState<string | undefined>(undefined)
   function openDocs(initial?: string) { setDocsInitial(initial); setShowDocs(true) }
+
+  // Sem save no MVP: avisa antes de recarregar com a investigação em andamento.
+  useBeforeUnload(phase === 'transition' || phase === 'playing')
 
   useEffect(() => {
     if (phase === 'playing') {

@@ -8,6 +8,7 @@ import {
 } from '../../cases/case_02/map'
 import { attributes, evidences, type AttrTruth, type EvTruth } from '../../cases/case_02/conclusion'
 import { BackButton } from '../../ui/BackButton'
+import { useBeforeUnload } from '../../ui/useBeforeUnload'
 import '../../styles/case02.css'
 
 type Phase = 'login' | 'desktop' | 'result'
@@ -53,6 +54,12 @@ export function InvestigadorCase02() {
   const [unread, setUnread] = useState(false)
   const [toast, setToast] = useState<string | null>(null)
   const toastTimer = useRef<number | null>(null)
+
+  // Sem save no MVP: avisa antes de recarregar com progresso no desktop.
+  useBeforeUnload(
+    phase === 'desktop' &&
+      (visited.size > 0 || Object.keys(attr).length > 0 || Object.keys(ev).length > 0 || locationFound),
+  )
 
   const analysisComplete = attributes.every((a) => attr[a.id]) && evidences.every((e) => ev[e.id])
   const leadsRead = visited.has('mensagens')

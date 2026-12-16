@@ -9,6 +9,7 @@ import { LootReport } from './LootReport'
 import { IconAlert, IconCheck, IconPlay, IconLock, IconTrophy, IconClock } from '../ui/icons'
 import { BrandMark } from '../ui/Brand'
 import { BackButton } from '../ui/BackButton'
+import { useBeforeUnload } from '../ui/useBeforeUnload'
 import '../styles/kali.css'
 
 const CORRECT = 100
@@ -43,6 +44,9 @@ export function Atc() {
   const [reveal, setReveal] = useState<RevealKind | null>(null)
   const [done, setDone] = useState(false)
   const [evidenceApp, setEvidenceApp] = useState<AppId | null>(null)
+  // Resposta da pergunta atual fica aqui: o painel desmonta ao abrir evidência
+  // e não pode perder o estado respondido (senão dá retry após ver a resposta).
+  const [picked, setPicked] = useState<number | null>(null)
   const timer = useRef<number | null>(null)
 
   useEffect(() => {
@@ -51,7 +55,10 @@ export function Atc() {
     return () => { if (timer.current) window.clearInterval(timer.current) }
   }, [done])
 
+  useBeforeUnload(!done && (mi > 0 || picked !== null))
+
   function answer(ok: boolean) {
+    setPicked(null)
     const m = attackMissions[mi]
     if (ok) {
       setScore((s) => s + CORRECT + Math.max(0, 40 - (seconds % 40)))
@@ -70,7 +77,7 @@ export function Atc() {
   }
 
   function restart() {
-    setMi(0); setScore(0); setCorrect(0); setSeconds(0); setLines(intro); setReveal(null); setDone(false); setEvidenceApp(null)
+    setMi(0); setScore(0); setCorrect(0); setSeconds(0); setLines(intro); setReveal(null); setDone(false); setEvidenceApp(null); setPicked(null)
   }
 
   const apps: AppId[] = ['fotogram', 'correapp', 'gamechat']
@@ -153,6 +160,8 @@ export function Atc() {
                   mission={m}
                   index={mi}
                   total={attackMissions.length}
+                  picked={picked}
+                  onPick={setPicked}
                   onAnswer={answer}
                 />
                 {reveal && <RevealPanel kind={reveal} />}

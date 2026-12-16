@@ -58,6 +58,7 @@ export const case02: Case = {
   number: '02',
   name: 'Operação Baravsholov',
   city: 'Napoli',
+  investigatorBlurb: 'Para o público. Investigação documental no Portal AICOI: cruze os autos e localize o procurado.',
 
   kind: 'documental',
   attackerDisabled: true,

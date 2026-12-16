@@ -7,11 +7,11 @@ import { Kali } from './kali/Kali'
 import { AnalistaCase02 } from './kali/case02/AnalistaCase02'
 import { AnalistaCase03 } from './kali/case03/AnalistaCase03'
 import { Atc } from './atc/Atc'
-import { ModeUnavailable } from './ui/ModeUnavailable'
+import { ModeUnavailable, CaseUnavailable } from './ui/ModeUnavailable'
 import { CaseBriefing } from './ui/CaseBriefing'
 import { IconSearch, IconTerminal, IconTarget, IconShield, IconGithub, IconChevronLeft } from './ui/icons'
 import { caseList, type Case } from './cases'
-import { activeCase } from './cases/active'
+import { activeCase, requestedCaseId, requestedCaseKnown } from './cases/active'
 import { caseImage } from './cases/images'
 import logoUrl from '../imgs/logos/osinmulator_logo.png'
 import './styles/base.css'
@@ -56,7 +56,7 @@ function Landing() {
             <a className="lc lc-phone" href={`?investigador&case=${picked.id}`}>
               <span className="lc-ico"><IconSearch size={28} /></span>
               <b>Investigador</b>
-              <small>Para o público. Investigue uma pessoa fictícia, descubra evidências e monte o dossiê.</small>
+              <small>{picked.investigatorBlurb}</small>
             </a>
             <a className="lc lc-kali" href={`?kali&case=${picked.id}`}>
               <span className="lc-ico"><IconTerminal size={28} /></span>
@@ -90,6 +90,7 @@ function Landing() {
 
 function Router() {
   const q = window.location.search
+  if (!requestedCaseKnown && requestedCaseId) return <CaseUnavailable requestedId={requestedCaseId} />
   if (q.includes('investigador')) {
     const view =
       activeCase.kind !== 'documental' ? <Investigador />

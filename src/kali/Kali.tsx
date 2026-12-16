@@ -35,6 +35,13 @@ function reconLines(): Line[] {
   return out
 }
 
+// Quantas linhas do recon precisam estar visíveis para cada pista do dossiê
+// aparecer — o dossiê enche em sincronia com a animação do terminal, não antes.
+const reconThresholds: number[] = (() => {
+  let idx = 1 // linha do comando
+  return missions.map((m) => { idx += 1 + m.output.length; return idx })
+})()
+
 const attacks: Record<string, { label: string; Icon: Icon; cmd: string; lines: Line[]; view: View }> = {
   wordlist: {
     label: 'Quebra de senha',
@@ -93,10 +100,23 @@ export function Kali() {
     { text: 'Clique em "Recon completo" para reconstruir o dossiê.', cls: 'dim' },
   ])
   const [view, setView] = useState<View>({ kind: 'dossier' })
+  // Dossiê começa vazio e só enche com o recon — recarregar reseta os dois juntos.
+  const [reconRevealed, setReconRevealed] = useState(0)
+  const [reconLinesSet, setReconLinesSet] = useState<Line[] | null>(null)
   const [presenting, setPresenting] = useState(false)
   const [showDocs, setShowDocs] = useState(false)
 
-  function runRecon() { setLines(reconLines()); setView({ kind: 'dossier' }) }
+  function runRecon() {
+    const rl = reconLines()
+    setReconLinesSet(rl)
+    setReconRevealed(0)
+    setLines(rl)
+    setView({ kind: 'dossier' })
+  }
+  function onTerminalProgress(shown: number) {
+    if (lines !== reconLinesSet) return
+    setReconRevealed(reconThresholds.filter((t) => shown >= t).length)
+  }
   function runAttack(key: keyof typeof attacks) {
     setLines(attacks[key].lines)
     setView(attacks[key].view)
@@ -185,7 +205,7 @@ export function Kali() {
         </aside>
 
         <main className="kali-main">
-          <Terminal lines={lines} />
+          <Terminal lines={lines} onProgress={onTerminalProgress} />
         </main>
 
         <section className="kali-view">
@@ -195,7 +215,7 @@ export function Kali() {
           </div>
           <div className="kali-win-body">
             {view.kind === 'app' && <div className="kali-appframe"><AppView app={view.app} /></div>}
-            {view.kind === 'dossier' && <DossierPanel />}
+            {view.kind === 'dossier' && <DossierPanel revealed={reconRevealed} />}
             {view.kind === 'wordlist' && <WordlistPanel />}
             {view.kind === 'recovery' && <RecoveryPanel />}
             {view.kind === 'phishing' && <PhishingPanel />}
