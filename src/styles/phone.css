@@ -37,7 +37,11 @@
 
 /* App screen */
 .app-screen { flex: 1; overflow-y: auto; position: relative; background: #fff; }
+/* App aberto: só o conteúdo rola; o botão Início fica numa barra própria
+   embaixo, sem flutuar sobre comentários/fotos/campo de mensagem. */
+.app-screen-app { display: flex; flex-direction: column; overflow: hidden; background: #0b0f14; }
+.app-screen-app > :first-child { flex: 1; min-height: 0; overflow-y: auto; }
 .back-btn {
-  position: sticky; bottom: 14px; left: 14px; margin: 14px; padding: 10px 16px; border-radius: 20px;
-  background: #111; color: #fff; border: none; font-size: 14px; box-shadow: 0 4px 12px rgba(0,0,0,.3);
+  flex: 0 0 auto; align-self: flex-start; margin: 10px 14px 14px; padding: 10px 16px; border-radius: 20px;
+  background: #1c2733; color: #fff; border: 1px solid #2c3e50; font-size: 14px; box-shadow: 0 4px 12px rgba(0,0,0,.3);
 }

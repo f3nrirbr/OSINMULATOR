@@ -125,7 +125,6 @@ function Timeline() {
             <li key={i} className="anl-tl-item" style={{ ['--nc' as string]: cat.color }}>
               <span className="anl-tl-dot"><cat.Icon size={14} /></span>
               <div className="anl-tl-body">
-                <span className="anl-tl-time">{e.time}</span>
                 <b>{e.label}</b>
                 <p>{e.detail}</p>
               </div>

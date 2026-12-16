@@ -40,8 +40,9 @@ export function LinhaApp({ invest }: { invest: InvestState }) {
   return (
     <div className="linha">
       <p className="ln-intro">
-        <IconClock size={15} /> Reconstrua a manhã de <b>23/04/2000</b>. Clique os eventos na ordem
-        cronológica. Ao acertar, o sistema registra a janela inicial de investigação.
+        <IconClock size={15} />
+        <span>Reconstrua a manhã de <b>23/04/2000</b>. Clique os eventos na ordem
+        cronológica. Ao acertar, o sistema registra a janela inicial de investigação.</span>
       </p>
 
       {!invest.windowRegistered && (
@@ -52,7 +53,7 @@ export function LinhaApp({ invest }: { invest: InvestState }) {
               <span className="ln-empty">Todos posicionados — clique em “Verificar ordem”.</span>
             ) : remaining.map((e) => (
               <button key={e.id} className="ln-chip" onClick={() => place(e)}>
-                <b>{e.time}</b> {e.label}
+                {e.label}
               </button>
             ))}
           </div>
@@ -67,7 +68,6 @@ export function LinhaApp({ invest }: { invest: InvestState }) {
             const cls = checked ? (ok ? 'ok' : 'bad') : ''
             return (
               <li key={e.id} className={'ln-item ' + cls}>
-                <span className="ln-time">{e.time}</span>
                 <div className="ln-body">
                   <b>{e.label}</b>
                   <small>{e.source}</small>
@@ -91,13 +91,13 @@ export function LinhaApp({ invest }: { invest: InvestState }) {
         {checked && allPlaced && !correct && (
           <div className="ln-feedback bad">
             <IconAlert size={16} />
-            <p>A ordem ainda não está correta. Ajuste pelos horários (10h30 → 13h00) e verifique de novo.</p>
+            <p>A ordem ainda não está correta. Reveja a sequência dos eventos nos autos e verifique de novo.</p>
           </div>
         )}
 
         {invest.windowRegistered && (
           <div className="ln-window">
-            <h4><IconSearch size={15} /> {WINDOW.label}: {WINDOW.from} – {WINDOW.to}</h4>
+            <h4><IconSearch size={15} /> {WINDOW.label}</h4>
             <p>{WINDOW.note}</p>
           </div>
         )}

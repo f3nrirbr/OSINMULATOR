@@ -52,7 +52,7 @@ export const WINDOW = {
   to: '~11h50',
   label: 'Janela inicial de investigação',
   note:
-    'Entre 11h45 (Paul percebe a ausência) e ~11h50 (avistamento da testemunha) há uma ' +
-    'janela de ~5 minutos. ATENÇÃO: isso é uma referência inicial, não prova de que Marie ' +
+    'Entre Paul perceber a ausência e o avistamento da testemunha há uma janela curta de ' +
+    'incerteza. ATENÇÃO: isso é uma referência inicial, não prova de que Marie ' +
     'desapareceu exatamente nesse intervalo — ela pode ter saído do campo de visão do pai antes.',
 }

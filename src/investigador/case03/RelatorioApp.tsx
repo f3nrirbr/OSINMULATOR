@@ -24,9 +24,10 @@ export function RelatorioApp({ invest, onGoAnalise }: { invest: InvestState; onG
   return (
     <div className="relatorio">
       <p className="rl-intro">
-        <IconFolder size={15} /> Revise suas classificações antes de encerrar. O relatório é
+        <IconFolder size={15} />
+        <span>Revise suas classificações antes de encerrar. O relatório é
         <b> graduado pela qualidade da investigação</b> — não existe “resolver o caso”. Preserve a
-        verdade central: o destino de Marie não foi confirmado.
+        verdade central: o destino de Marie não foi confirmado.</span>
       </p>
 
       {pending && (

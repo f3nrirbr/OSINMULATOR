@@ -68,6 +68,8 @@ export function Investigador() {
 
   const now = new Date()
   const clock = now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })
+  const weekdayRaw = now.toLocaleDateString('pt-BR', { weekday: 'long' })
+  const weekday = weekdayRaw.charAt(0).toUpperCase() + weekdayRaw.slice(1)
 
   return (
     <div className="phone-wrap">
@@ -88,7 +90,7 @@ export function Investigador() {
             <div className="home-wallpaper" />
             <div className="home-greet">
               <h1>{clock}</h1>
-              <p>Segunda-feira, celular de {persona.name}</p>
+              <p>{weekday}, celular de {persona.name}</p>
             </div>
             <div className="home-grid">
               {(['fotogram', 'correapp', 'gamechat'] as const).map((a) => {
@@ -115,7 +117,7 @@ export function Investigador() {
 
         {/* APP aberto no modo "celular normal" */}
         {phase === 'app' && openApp && (
-          <div className="app-screen">
+          <div className="app-screen app-screen-app">
             <AppView app={openApp} />
             <button className="back-btn" onClick={() => setPhase('home')}>‹ Início</button>
           </div>
@@ -144,8 +146,10 @@ export function Investigador() {
               </div>
               <span className="hud-stat ico-row"><IconClock size={15} /> {Math.floor(seconds / 60)}:{(seconds % 60).toString().padStart(2, '0')}</span>
             </div>
-            <div className="forensic-app">
-              <AppView app={missions[mi].app} highlight={missions[mi].evidence} />
+            <div className="forensic-app-wrap">
+              <div className="forensic-app">
+                <AppView app={missions[mi].app} highlight={missions[mi].evidence} />
+              </div>
             </div>
             <MissionPanel
               key={missions[mi].id}

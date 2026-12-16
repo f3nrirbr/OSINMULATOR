@@ -177,7 +177,7 @@ a { text-decoration: none; color: inherit; }
 
 /* ===== Pistas clicáveis nos apps (seções 6/7/8) ===== */
 .clue {
-  position: relative; display: inline; font: inherit; color: inherit; background: none;
+  position: relative; display: inline; text-align: left; font: inherit; color: inherit; background: none;
   padding: 0; border: none; cursor: pointer; vertical-align: baseline; border-radius: 2px;
   text-decoration: underline dotted var(--cc); text-decoration-thickness: 1.5px; text-underline-offset: 3px;
 }

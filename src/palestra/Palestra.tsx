@@ -72,8 +72,8 @@ export function Palestra({ onExit }: { onExit: () => void }) {
       <div className="ps-bar">
         <BrandMark size="sm" mode="Palestra" />
         <div className="ps-bar-actions">
-          <button className="ps-ctrl" onClick={toggleFullscreen} title="Tela cheia"><IconMaximize size={18} /></button>
-          <button className="ps-ctrl" onClick={exit} title="Sair (Esc)"><IconX size={18} /></button>
+          <button className="ps-ctrl" onClick={toggleFullscreen} title="Tela cheia" aria-label="Tela cheia"><IconMaximize size={18} /></button>
+          <button className="ps-ctrl" onClick={exit} title="Sair (Esc)" aria-label="Sair da apresentação"><IconX size={18} /></button>
         </div>
       </div>
 

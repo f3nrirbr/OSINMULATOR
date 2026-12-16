@@ -92,7 +92,7 @@ export function InvestigationGraph() {
           <span className="gd-cat"><span className="gd-ic"><NodeIcon n={sel} size={16} /></span>{categories[sel.type].label}</span>
           <b className="gd-value">{sel.label}</b>
           {sel.sub && <span className="gd-sub">{sel.sub}</span>}
-          <span className="gd-count">{selCount} conexão{selCount === 1 ? '' : 'ões'}</span>
+          <span className="gd-count">{selCount} {selCount === 1 ? 'conexão' : 'conexões'}</span>
         </div>
       )}
     </div>

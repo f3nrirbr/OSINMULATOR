@@ -4,7 +4,7 @@ import { caseImage } from '../../cases/images'
 import { CaseFiles } from '../../ui/CaseFiles'
 import { ImageLightbox } from '../../ui/ImageLightbox'
 import {
-  IconFile, IconImage, IconSearch, IconMap, IconX, IconChevronRight, type Icon,
+  IconFile, IconImage, IconSearch, IconMessage, IconMap, IconX, IconChevronRight, type Icon,
 } from '../../ui/icons'
 import { AicoiMessages } from './AicoiMessages'
 import { AnaliseApp } from './AnaliseApp'
@@ -16,7 +16,7 @@ export type AppKey = 'autos' | 'fichario' | 'mensagens' | 'analise' | 'mapa'
 const APPS: { key: AppKey; name: string; desc: string; Icon: Icon; color: string }[] = [
   { key: 'autos',     name: 'Autos do caso', desc: 'Denúncia · Red Wanted · Mandado', Icon: IconFile,   color: '#9fb3c8' },
   { key: 'fichario',  name: 'Fichário',      desc: 'Foto do rosto · retrato falado',  Icon: IconImage,  color: 'var(--purple-2)' },
-  { key: 'mensagens', name: 'Mensagens',     desc: 'Canal seguro AICOI',              Icon: IconSearch, color: 'var(--cyan)' },
+  { key: 'mensagens', name: 'Mensagens',     desc: 'Canal seguro AICOI',              Icon: IconMessage, color: 'var(--cyan)' },
   { key: 'analise',   name: 'Análise',       desc: 'Correlacione e classifique',      Icon: IconSearch, color: 'var(--blue)' },
   { key: 'mapa',      name: 'Mapa',          desc: 'Localizar o suspeito',            Icon: IconMap,    color: 'var(--warn)' },
 ]

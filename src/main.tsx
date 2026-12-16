@@ -1,4 +1,4 @@
-import { StrictMode, useState } from 'react'
+import { StrictMode, useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Investigador } from './investigador/Investigador'
 import { InvestigadorCase02 } from './investigador/case02/InvestigadorCase02'
@@ -90,6 +90,19 @@ function Landing() {
 
 function Router() {
   const q = window.location.search
+
+  // Título da aba acompanha a tela (home, case/modo, erros).
+  const modeLabel = q.includes('investigador') ? 'Investigador'
+    : q.includes('atc') ? 'Atacante'
+    : q.includes('kali') ? 'Analista' : null
+  const title = !requestedCaseKnown && requestedCaseId
+    ? 'Caso não encontrado | OSINMULATOR'
+    : modeLabel && q.includes('atc') && activeCase.attackerDisabled
+      ? `Atacante indisponível — Case ${activeCase.number} · ${activeCase.name} | OSINMULATOR`
+      : modeLabel
+        ? `Case ${activeCase.number} — ${activeCase.name} · ${modeLabel} | OSINMULATOR`
+        : 'OSINMULATOR'
+  useEffect(() => { document.title = title }, [title])
   if (!requestedCaseKnown && requestedCaseId) return <CaseUnavailable requestedId={requestedCaseId} />
   if (q.includes('investigador')) {
     const view =

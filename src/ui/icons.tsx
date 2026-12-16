@@ -42,6 +42,9 @@ export const IconCamera: Icon = (p) => (
 export const IconActivity: Icon = (p) => (
   <svg {...base(p)}><path d="M3 12h4l2.5-6 4 13 2.5-7H21" /></svg>
 )
+export const IconMessage: Icon = (p) => (
+  <svg {...base(p)}><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12z" /></svg>
+)
 export const IconGamepad: Icon = (p) => (
   <svg {...base(p)}><path d="M7 10v4M5 12h4" /><circle cx="15.5" cy="11" r="1" fill="currentColor" stroke="none" /><circle cx="18" cy="13.5" r="1" fill="currentColor" stroke="none" /><rect x="2.5" y="6.5" width="19" height="11" rx="4.5" /></svg>
 )

@@ -65,7 +65,8 @@
 .kdot.r { background: #ff5f56; } .kdot.y { background: #ffbd2e; } .kdot.g { background: #27c93f; }
 .kwin-title { margin-left: 8px; font-family: var(--mono); font-size: 12px; color: var(--text-3); }
 .kali-win-body { flex: 1; overflow-y: auto; }
-.kali-appframe { background: #fff; min-height: 100%; }
+.kali-appframe { background: #fff; min-height: 100%; display: flex; flex-direction: column; }
+.kali-appframe > * { flex: 1 0 auto; }
 
 /* Painéis de ataque */
 .kpanel { padding: 16px; }
