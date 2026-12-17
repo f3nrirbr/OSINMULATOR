@@ -33,6 +33,9 @@ export function CaseBriefing({ mode, children }: { mode: BriefingMode; children:
         <h1 id="case-briefing-title">{activeCase.name}</h1>
         <div className="case-briefing-city">{activeCase.city} · pessoas e dados fictícios</div>
         <p className="case-briefing-summary">{briefing.summary}</p>
+        {briefing.disclaimer && (
+          <p className="case-briefing-disclaimer">{briefing.disclaimer}</p>
+        )}
         <div className="case-briefing-first">
           <span>Primeiro passo</span>
           <p>{briefing.firstStep}</p>

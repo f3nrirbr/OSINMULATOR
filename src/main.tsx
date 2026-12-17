@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { Investigador } from './investigador/Investigador'
 import { InvestigadorCase02 } from './investigador/case02/InvestigadorCase02'
 import { InvestigadorCase03 } from './investigador/case03/InvestigadorCase03'
+import { InvestigadorCase04 } from './investigador/case04/InvestigadorCase04'
 import { Kali } from './kali/Kali'
 import { AnalistaCase02 } from './kali/case02/AnalistaCase02'
 import { AnalistaCase03 } from './kali/case03/AnalistaCase03'
@@ -115,6 +116,7 @@ function Router() {
   if (q.includes('investigador')) {
     const view =
       activeCase.kind !== 'documental' ? <Investigador />
+      : activeCase.id === 'case_04' ? <InvestigadorCase04 />
       : activeCase.id === 'case_03' ? <InvestigadorCase03 />
       : <InvestigadorCase02 />
     return <CaseBriefing mode="investigador">{view}</CaseBriefing>
@@ -130,6 +132,7 @@ function Router() {
   // Analista (kali) entra direto, sem pop-up de briefing.
   if (q.includes('kali')) {
     if (activeCase.kind !== 'documental') return <Kali />
+    if (activeCase.id === 'case_04') return <InvestigadorCase04 analyst />
     return activeCase.id === 'case_03' ? <AnalistaCase03 /> : <AnalistaCase02 />
   }
   return <Landing />

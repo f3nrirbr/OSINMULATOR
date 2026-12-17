@@ -58,3 +58,12 @@
   .case-briefing-start { transition: none; }
   .case-briefing-start:hover { transform: none; }
 }
+
+.case-briefing-disclaimer {
+  margin: 10px 0 0;
+  padding: 8px 12px;
+  border: 1px solid rgba(201, 162, 39, .6);
+  border-radius: 4px;
+  font-size: .88rem;
+  font-weight: 600;
+}
