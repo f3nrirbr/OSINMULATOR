@@ -86,7 +86,7 @@ export function Atc() {
 
   return (
     <div className="kali">
-      <div className="kali-banner ico-row"><IconAlert size={14} /> SIMULAÇÃO EDUCATIVA — pessoa e dados 100% fictícios. Nenhum ataque real é executado.</div>
+      <div className="kali-banner ico-row"><IconAlert size={14} /> SIMULAÇÃO EDUCATIVA — pessoas e dados 100% fictícios. Nenhum ataque real é executado.</div>
       <div className="kali-topbar">
         <BackButton />
         <BrandMark size="sm" mode="Atacante" />

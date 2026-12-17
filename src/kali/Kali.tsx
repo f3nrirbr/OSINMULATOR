@@ -155,7 +155,7 @@ export function Kali() {
 
   return (
     <div className="kali">
-      <div className="kali-banner ico-row"><IconAlert size={14} /> SIMULAÇÃO EDUCATIVA — pessoa e dados 100% fictícios. Nenhuma ferramenta real é executada.</div>
+      <div className="kali-banner ico-row"><IconAlert size={14} /> SIMULAÇÃO EDUCATIVA — pessoas e dados 100% fictícios. Nenhuma ferramenta real é executada.</div>
       <div className="kali-topbar">
         <BackButton />
         <BrandMark size="sm" mode="Analista" />

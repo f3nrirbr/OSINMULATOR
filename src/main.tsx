@@ -83,7 +83,7 @@ function Landing() {
       <a className="gh-btn" href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
         <IconGithub size={18} /> Ver projeto no GitHub
       </a>
-      <p className="landing-foot"><IconShield size={15} /> Pessoa e dados 100% fictícios.</p>
+      <p className="landing-foot"><IconShield size={15} /> Pessoas e dados 100% fictícios.</p>
     </div>
   )
 }

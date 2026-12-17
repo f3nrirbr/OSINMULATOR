@@ -21,7 +21,7 @@ export function ModeUnavailable({ mode = 'Atacante' }: { mode?: string }) {
         <button className="mu-link" onClick={() => { window.location.href = window.location.pathname }}>
           ← voltar ao início
         </button>
-        <p className="mu-foot"><IconShield size={14} /> Pessoa e dados 100% fictícios.</p>
+        <p className="mu-foot"><IconShield size={14} /> Pessoas e dados 100% fictícios.</p>
       </div>
     </div>
   )
@@ -42,7 +42,7 @@ export function CaseUnavailable({ requestedId }: { requestedId: string }) {
           ou escolha um dos casos disponíveis na tela inicial.
         </p>
         <a className="mu-btn" href={window.location.pathname}>Ver casos disponíveis</a>
-        <p className="mu-foot"><IconShield size={14} /> Pessoa e dados 100% fictícios.</p>
+        <p className="mu-foot"><IconShield size={14} /> Pessoas e dados 100% fictícios.</p>
       </div>
     </div>
   )

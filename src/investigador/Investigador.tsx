@@ -111,7 +111,7 @@ export function Investigador() {
                 <IconSearch size={18} /> Iniciar investigação
               </button>
             </div>
-            <p className="home-disclaimer">Simulação educativa · pessoa e dados fictícios</p>
+            <p className="home-disclaimer">Simulação educativa · pessoas e dados fictícios</p>
           </div>
         )}
 

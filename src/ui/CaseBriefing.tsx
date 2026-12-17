@@ -31,7 +31,7 @@ export function CaseBriefing({ mode, children }: { mode: BriefingMode; children:
           CASE #{activeCase.number} · {attacker ? 'ATACANTE' : 'INVESTIGADOR'}
         </div>
         <h1 id="case-briefing-title">{activeCase.name}</h1>
-        <div className="case-briefing-city">{activeCase.city} · pessoa e dados fictícios</div>
+        <div className="case-briefing-city">{activeCase.city} · pessoas e dados fictícios</div>
         <p className="case-briefing-summary">{briefing.summary}</p>
         <div className="case-briefing-first">
           <span>Primeiro passo</span>
