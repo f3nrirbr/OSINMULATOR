@@ -8,6 +8,7 @@ import { AnalistaCase02 } from './kali/case02/AnalistaCase02'
 import { AnalistaCase03 } from './kali/case03/AnalistaCase03'
 import { Atc } from './atc/Atc'
 import { ModeUnavailable, CaseUnavailable } from './ui/ModeUnavailable'
+import { NotFound } from './ui/NotFound'
 import { CaseBriefing } from './ui/CaseBriefing'
 import { IconSearch, IconTerminal, IconTarget, IconShield, IconGithub, IconChevronLeft } from './ui/icons'
 import { caseList, type Case } from './cases'
@@ -90,12 +91,18 @@ function Landing() {
 
 function Router() {
   const q = window.location.search
+  // Rota desconhecida (pathname fora da raiz) cai na 404 oficial do
+  // simulador. O fallback SPA do vercel.json serve o app nessas rotas;
+  // as rotas por query em "/" seguem intactas.
+  const unknownPath = window.location.pathname !== '/' && window.location.pathname !== ''
 
   // Título da aba acompanha a tela (home, case/modo, erros).
   const modeLabel = q.includes('investigador') ? 'Investigador'
     : q.includes('atc') ? 'Atacante'
     : q.includes('kali') ? 'Analista' : null
-  const title = !requestedCaseKnown && requestedCaseId
+  const title = unknownPath
+    ? 'Página não encontrada | OSINMULATOR'
+    : !requestedCaseKnown && requestedCaseId
     ? 'Caso não encontrado | OSINMULATOR'
     : modeLabel && q.includes('atc') && activeCase.attackerDisabled
       ? `Atacante indisponível — Case ${activeCase.number} · ${activeCase.name} | OSINMULATOR`
@@ -103,6 +110,7 @@ function Router() {
         ? `Case ${activeCase.number} — ${activeCase.name} · ${modeLabel} | OSINMULATOR`
         : 'OSINMULATOR'
   useEffect(() => { document.title = title }, [title])
+  if (unknownPath) return <NotFound />
   if (!requestedCaseKnown && requestedCaseId) return <CaseUnavailable requestedId={requestedCaseId} />
   if (q.includes('investigador')) {
     const view =

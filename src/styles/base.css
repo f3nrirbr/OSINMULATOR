@@ -50,6 +50,17 @@ a { text-decoration: none; color: inherit; }
 .gh-btn:hover svg { color: var(--accent); }
 .landing-foot { color: var(--text-3); font-size: 13px; display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; }
 
+/* ===== 404 (identidade oficial: logo/tag/fundo da landing) ===== */
+.not-found .nf-hero { max-width: min(440px, 100%); }
+.not-found .landing-tag { max-width: 100%; }
+.nf-code {
+  font-family: var(--mono); font-weight: 800; line-height: 1; margin-top: 14px;
+  font-size: clamp(56px, 14vw, 84px); letter-spacing: 2px; color: var(--blue);
+  text-shadow: 0 0 24px var(--blue-soft);
+}
+.nf-title { font-size: clamp(20px, 5vw, 26px); max-width: 100%; }
+.not-found .mu-btn { margin-top: 10px; }
+
 /* Seletor de casos */
 .case-cards { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; margin: 22px 0; }
 .case-card {
