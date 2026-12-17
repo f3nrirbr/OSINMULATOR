@@ -67,4 +67,13 @@
   background: var(--panel); border: 1px solid var(--border); color: var(--text-2); cursor: pointer;
 }
 .pdfm-close:hover { border-color: var(--danger); color: var(--danger); }
-.pdfm-frame { flex: 1; width: 100%; border: none; background: #fff; }
+.pdfm-scroll { flex: 1; overflow-y: auto; background: #525659; padding: 14px 10px; -webkit-overflow-scrolling: touch; }
+.pdfm-pages { display: grid; gap: 14px; justify-items: center; }
+.pdfm-page { width: 100%; max-width: 900px; height: auto; background: #fff; box-shadow: 0 2px 14px rgba(0,0,0,.45); }
+.pdfm-status { color: #e8edf7; text-align: center; padding: 28px 12px; font-size: 14px; }
+.pdfm-status a { color: var(--cyan); }
+@media (max-width: 640px) {
+  .pdfm-backdrop { padding: 0; }
+  .pdfm { width: 100vw; height: 100dvh; border-radius: 0; border: none; }
+  .pdfm-scroll { padding: 8px 4px; }
+}

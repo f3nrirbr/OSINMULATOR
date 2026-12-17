@@ -43,7 +43,7 @@
   padding: 8px 14px;
   border: 1px solid rgba(201, 162, 39, .55);
   border-radius: 999px;
-  background: rgba(255, 255, 255, .06);
+  background: rgba(13, 27, 51, .92);
   color: #e8edf7;
   cursor: pointer;
   font: inherit;
@@ -84,12 +84,12 @@
 }
 .c04-doc:hover:not(:disabled), .c04-request:hover { border-left-color: var(--c04-gold); }
 .c04-doc:disabled { opacity: .6; cursor: not-allowed; }
-.c04-doc-text { display: grid; gap: 2px; flex: 1; }
+.c04-doc-text { display: grid; gap: 2px; flex: 1; min-width: 0; }
 .c04-doc-text small { color: var(--c04-muted); }
 .c04-doc-org { font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; }
 .c04-read { color: #1e7a3c; font-weight: 700; display: inline-flex; gap: 4px; align-items: center; }
 .c04-unread { color: var(--c04-navy); font-weight: 700; }
-.c04-locked { color: var(--c04-muted); font-size: .82rem; }
+.c04-locked { color: var(--c04-muted); font-size: .82rem; flex: 0 1 auto; max-width: 36%; text-align: right; }
 .c04-rank {
   width: 34px; height: 34px; flex: none;
   display: grid; place-items: center;
