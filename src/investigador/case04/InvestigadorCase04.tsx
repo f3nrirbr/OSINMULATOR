@@ -10,6 +10,7 @@ import {
 } from '../../cases/case_04/save'
 import { debpiLogo } from '../../cases/case_04/logo'
 import { PdfModal } from '../../ui/PdfModal'
+import { DebpiLogin } from './DebpiLogin'
 import { BackButton } from '../../ui/BackButton'
 import {
   IconFile, IconCheck, IconLock, IconChevronLeft, IconChevronRight, IconShield,
@@ -17,7 +18,7 @@ import {
 import '../../styles/case04.css'
 
 // Sketch da Fase 1 do CASE_04 ("O Mosaico"): abertura documental do DEBPI.
-// Fluxo: autos (comunicado + pacote inicial) → classificar afirmações →
+// Fluxo: portal de login do DEBPI (como nos cases 02/03) → autos (comunicado + pacote inicial) → classificar afirmações →
 // linha do tempo documentada + lacuna → pedir 3 documentos prioritários →
 // primeira remessa liberada. Save versionado em localStorage; sem mérito,
 // sem B. Zardo e sem rede nesta etapa, como fechado no desenho do case.
@@ -31,6 +32,7 @@ const steps: { key: SketchStep; label: string }[] = [
 ]
 
 export function InvestigadorCase04({ analyst = false }: { analyst?: boolean }) {
+  const [entered, setEntered] = useState(analyst)
   const [save, setSave] = useState<Case04Save>(() => loadSave(timelineStartOrder))
   const [openDoc, setOpenDoc] = useState<Case04Doc | null>(null)
   const [gapFeedback, setGapFeedback] = useState<string | null>(null)
@@ -105,6 +107,14 @@ export function InvestigadorCase04({ analyst = false }: { analyst?: boolean }) {
   }
 
   const logo = debpiLogo
+
+  if (!entered) {
+    return (
+      <div className="c04 c04-loginwrap">
+        <DebpiLogin onEnter={() => setEntered(true)} />
+      </div>
+    )
+  }
 
   return (
     <div className="c04">
